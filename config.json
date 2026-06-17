@@ -1,0 +1,94 @@
+{
+  "version": "1.0.0",
+  "name": "妖币猎手统一系统",
+  "modes": {
+    "long": {
+      "enabled": true,
+      "leverage": 10,
+      "max_positions": 5,
+      "stop_loss": 0.06,
+      "entry_score": 73,
+      "tp1_pct": 0.4,
+      "tp1_sell": 0.5,
+      "replace_enabled": true,
+      "replace_threshold": 20,
+      "replace_abs_score": 80,
+      "replace_min_hold_hours": 2.0
+    },
+    "short": {
+      "enabled": true,
+      "leverage": 10,
+      "max_positions": 4,
+      "stop_loss": 0.04,
+      "entry_score": 50,
+      "tp1_pct": 0.4,
+      "tp1_sell": 0.5,
+      "replace_enabled": true,
+      "replace_threshold": 20,
+      "replace_abs_score": 80,
+      "replace_min_hold_hours": 2.0
+    }
+  },
+  "equity": {
+    "enabled": true,
+    "entry_score_long": 72,
+    "entry_score_short": 70,
+    "stop_loss_long": 0.05,
+    "stop_loss_short": 0.04,
+    "comment": "美股代币(bStocks)专用门槛。评分基准50，纯技术评分，需较强趋势信号才入场"
+  },
+  "notifier": {
+    "report_interval_seconds": 1800,
+    "on_trade": true,
+    "on_exit": true,
+    "on_review": true,
+    "on_feedback": true
+  },
+  "scan": {
+    "top_n": 300,
+    "interval_seconds": 600,
+    "tiered": {
+      "tier1_interval": 900,
+      "tier2_interval": 600,
+      "tier3_interval": 300,
+      "tier1_top_n": 300,
+      "tier1_filter": 150,
+      "tier2_filter": 50,
+      "tier3_filter": 5,
+      "burst_interval": 300,
+      "watchlist_interval": 300,
+      "watchlist_threshold": 45,
+      "watchlist_ttl": 1800,
+      "volume_anomaly_threshold": 2.0,
+      "liquidity_min_ratio": 0.3,
+      "funding_max_long": 0.005,
+      "funding_max_short": -0.005
+    }
+  },
+  "risk": {
+    "daily_loss_limit_pct": 1.0,
+    "max_consecutive_losses": 999,
+    "liquidity_stop": true,
+    "funding_alert": true
+  },
+  "memory": {
+    "trade_memory": "memory/trade_memory.json",
+    "exit_memory": "memory/exit_memory.json",
+    "review_memory": "memory/review_history.json",
+    "max_trade_history": 1000,
+    "max_exit_history": 500,
+    "review_window": 36,
+    "review_sample_size": 8,
+    "cooldown_minutes": 120
+  },
+  "review": {
+    "window": 24
+  },
+  "blacklist": [
+    {
+      "symbol": "HUSDT",
+      "direction": "LONG",
+      "reason": "异常波动，标记/指数偏差12%，费率-0.77%"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "short_mode_v2": {
+    "enabled": true,
+    "version": "2.0",
+    "description": "基于复盘优化的做空评分系统",
+    
+    "scoring": {
+      "dimensions": {
+        "price_weakness": {"weight": 25, "description": "价格弱势"},
+        "ema_trend": {"weight": 15, "description": "EMA趋势"},
+        "oi_divergence": {"weight": 20, "description": "OI背离"},
+        "funding_rate": {"weight": 15, "description": "资金费率"},
+        "long_crowded": {"weight": 15, "description": "多头拥挤"},
+        "volume_confirm": {"weight": 10, "description": "成交量确认"}
+      },
+      "entry_thresholds": {
+        "strong": 70,
+        "medium": 50,
+        "weak": 30
+      }
+    },
+    
+    "patterns": {
+      "surge_top": {
+        "name": "暴涨后见顶",
+        "conditions": {
+          "price_change_24h_min": 50,
+          "oi_change_24h_min": 20,
+          "rsi_min": 70
+        },
+        "weight": 1.3,
+        "stop_loss_pct": 0.05,
+        "description": "涨势放缓、成交量萎缩时入场"
+      },
+      "trend_weak": {
+        "name": "趋势转弱",
+        "conditions": {
+          "ema20_below": true,
+          "consecutive_red_min": 2,
+          "volume_ratio_min": 1.5
+        },
+        "weight": 1.2,
+        "stop_loss_pct": 0.06,
+        "description": "反弹到EMA20附近受阻时入场"
+      },
+      "oi_diverge": {
+        "name": "OI背离",
+        "conditions": {
+          "price_change_24h_max": 0,
+          "oi_change_24h_min": 10
+        },
+        "weight": 1.25,
+        "stop_loss_pct": 0.06,
+        "description": "OI增加但价格不再创新低时入场"
+      },
+      "panic_sell": {
+        "name": "恐慌性抛售",
+        "conditions": {
+          "price_change_4h_max": -20,
+          "volume_ratio_min": 3,
+          "funding_rate_max": -0.001
+        },
+        "weight": 1.1,
+        "stop_loss_pct": 0.08,
+        "description": "恐慌性抛售后的反弹（风险较高）"
+      }
+    },
+    
+    "position_sizing": {
+      "strong_signal_pct": 0.20,
+      "medium_signal_pct": 0.15,
+      "weak_signal_pct": 0.10,
+      "min_signal_pct": 0.05,
+      "leverage": 10,
+      "max_positions": 6
+    },
+    
+    "risk_management": {
+      "default_stop_loss_pct": 0.06,
+      "trailing_stop": {
+        "trigger_pct": 0.30,
+        "target_pct": 0.05
+      },
+      "take_profit_levels": [
+        {"pct": 0.20, "sell_ratio": 0.3},
+        {"pct": 0.40, "sell_ratio": 0.5},
+        {"pct": 0.60, "sell_ratio": 1.0}
+      ],
+      "max_daily_loss_pct": 0.50,
+      "cooldown_after_loss_hours": 4
+    },
+    
+    "filters": {
+      "min_volume_usdt": 100000,
+      "min_score": 30,
+      "avoid_patterns": ["pump_and_dump"],
+      "market_conditions": {
+        "btc_trend_down": {"position_scale": 0.5},
+        "high_volatility": {"position_scale": 0.7}
+      }
+    },
+    
+    "notifications": {
+      "scan_report_interval_minutes": 10,
+      "trade_alert": true,
+      "daily_summary": true
+    }
+  }
+}

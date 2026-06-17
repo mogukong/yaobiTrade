@@ -1,0 +1,10 @@
+# 妖币猎手 yaobiTrade - Python 依赖
+# 主引擎(unified_engine.py)仅用标准库即可运行。
+# 以下为可选/辅助模块所需的第三方库：
+
+# 回测脚本(backtest_*.py)与数据分析
+requests>=2.28.0
+pandas>=1.5.0
+
+# 可视化看板(dashboard/app.py)
+Flask>=2.2.0

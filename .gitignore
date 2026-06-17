@@ -1,0 +1,40 @@
+# ===== 密钥 - 严禁提交 =====
+.env
+.env.local
+.env.production
+
+# ===== Python 缓存 =====
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ===== 运行时文件 =====
+engine_log.txt
+engine_state.json
+engine_stdout.log
+engine_stderr.log
+*.log
+*.pid
+
+# ===== 交易数据 / 缓存（运行时生成，含敏感持仓信息）=====
+memory/trade_memory.json
+memory/exit_memory.json
+memory/review_history.json
+memory/review_memory.json
+memory/feedback_state.json
+smart_money_cache.json
+*.db
+*.db-shm
+*.db-wal
+
+# ===== 回测产物 =====
+backtest_results.json
+backtest_comparison.json
+backtest_3way_comparison.json
+
+# ===== 系统 / IDE =====
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
